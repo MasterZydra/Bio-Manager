@@ -8,6 +8,8 @@ use App\Models\DeliveryNote;
 use App\Models\Invoice;
 use Framework\Authentication\Auth;
 use Framework\Facades\Http;
+use Framework\Message\Message;
+use Framework\Message\Type;
 
 class InvoiceController extends \Framework\Routing\BaseController implements \Framework\Routing\ModelControllerInterface
 {
@@ -31,6 +33,20 @@ class InvoiceController extends \Framework\Routing\BaseController implements \Fr
         Auth::checkRole('Maintainer');
 
         $invoice = Invoice::findById(Http::param('id'));
+
+        $deliveryNotesWithoutPrice = $invoice->getDeliveryNotesWithoutPrice();
+        /** @var \App\Models\DeliveryNote $deliveryNote */
+        foreach ($deliveryNotesWithoutPrice as $deliveryNote) {
+            Message::setMessage(__('MissingPriceForInvoice',
+                htmlspecialchars($deliveryNote->getProduct()->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+                $deliveryNote->getYear(),
+                htmlspecialchars($deliveryNote->getRecipient()->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+            ), Type::Error);
+        }
+        if ($deliveryNotesWithoutPrice !== []) {
+            Http::redirect('invoice');
+        }
+
         new \Framework\PDF\PDF()
             ->createPDF(setting('invoiceAuthor'), $invoice->PdfInvoiceName(), $invoice->PdfInvoiceName(), render('pdf.invoice', ['invoice' => $invoice]))
             ->showInBrowser($invoice->PdfInvoiceName());

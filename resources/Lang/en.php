@@ -77,6 +77,7 @@ return [
     'Logout' => 'Logout',
     'Maintainer' => 'Maintainer',
     'Miscellaneous' => 'Miscellaneous',
+    'MissingPriceForInvoice' => 'No price is configured for product %1$s, year %2$s and recipient %3$s.',
     'MyAccount' => 'My account',
     'MyData' => 'My data',
     'MyDeliveryNotes' => 'My delivery notes',

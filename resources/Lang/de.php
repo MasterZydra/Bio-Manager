@@ -77,6 +77,7 @@ return [
     'Logout' => 'Abmelden',
     'Maintainer' => 'Betreiber',
     'Miscellaneous' => 'Sonstiges',
+    'MissingPriceForInvoice' => 'Für Produkt %1$s, Jahr %2$s und Abnehmer %3$s ist kein Preis hinterlegt.',
     'MyAccount' => 'Mein Konto',
     'MyData' => 'Meine Daten',
     'MyDeliveryNotes' => 'Meine Lieferscheine',

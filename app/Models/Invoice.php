@@ -113,6 +113,14 @@ class Invoice extends \Framework\Database\BaseModel
         );
     }
 
+    public function getDeliveryNotesWithoutPrice(): array
+    {
+        return array_values(array_filter(
+            $this->getDeliveryNotes(),
+            fn(DeliveryNote $deliveryNote) => $deliveryNote->getPrice()->getId() === null
+        ));
+    }
+
     public function getTotalPrice(): float
     {
         $total = 0.0;

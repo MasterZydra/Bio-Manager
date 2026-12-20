@@ -11,6 +11,7 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 ### Added
 - Added Font Awesome icons to enhance UI
 - Added translation for 'TotalDeliveryAmountOfDeliveryNote' in German and English
+- Added delivery notes price validation
 
 ## v2.8.0 - 20.12.2026 - Upgrade to PHP 8.6 and TCPDF replacement
 
