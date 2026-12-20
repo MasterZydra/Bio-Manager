@@ -29,7 +29,7 @@
         <td class="center"><?= $price->getYear() ?></td>
         <td class="right"><?= number_format($price->getPrice(), 2, ',', '.') . ' €' ?></td>
         <td class="right"><?= number_format($price->getPricePayout(), 2, ',', '.') . ' €' ?></td>
-        <td><a href="price/edit?id=<?= $price->getId() ?>"><?=__('Edit') ?></a></td>
+        <td><a href="price/edit?id=<?= $price->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></td>
     </tr>
     <?php endforeach ?>
 </table>

@@ -29,7 +29,7 @@
         <td><?= $user->getUsername() ?></td>
         <td class="center"><?= Convert::boolToTString($user->getIsLocked()) ?></td>
         <td class="center"><?= Convert::boolToTString($user->getIsPwdChangeForced()) ?></td>
-        <td><a href="user/edit?id=<?= $user->getId() ?>"><?=__('Edit') ?></a></td>
+        <td><a href="user/edit?id=<?= $user->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></td>
     </tr>
     <?php endforeach ?>
 </table>

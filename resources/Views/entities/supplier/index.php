@@ -27,7 +27,7 @@
         <td class="center"><?= Convert::boolToTString($supplier->getIsLocked()) ?></td>
         <td class="center"><?= Convert::boolToTString($supplier->getHasFullPayout()) ?></td>
         <td class="center"><?= Convert::boolToTString($supplier->getHasNoPayout()) ?></td>
-        <td><a href="supplier/edit?id=<?= $supplier->getId() ?>"><?=__('Edit') ?></a></td>
+        <td><a href="supplier/edit?id=<?= $supplier->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></td>
     </tr>
     <?php endforeach ?>
 </table>

@@ -23,7 +23,7 @@
     <tr>
         <td><?= $product->getName() ?></td>
         <td class="center"><?= Convert::boolToTString($product->getIsDiscontinued()) ?></td>
-        <td><a href="product/edit?id=<?= $product->getId() ?>"><?=__('Edit') ?></a></td>
+        <td><a href="product/edit?id=<?= $product->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></td>
     </tr>
     <?php endforeach ?>
 </table>

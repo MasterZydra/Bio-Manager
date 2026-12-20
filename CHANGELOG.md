@@ -8,6 +8,9 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 
 ## [Unreleased]
 
+### Added
+- Added Font Awesome icons to enhance UI
+
 ## v2.8.0 - 20.12.2026 - Upgrade to PHP 8.6 and TCPDF replacement
 
 ### Added 

@@ -31,7 +31,7 @@ use Framework\Facades\Format;
         <td class="center"><?= Format::date($invoice->getInvoiceDate()) ?></td>
         <td><?= $invoice->getRecipient()->getName() ?></td>
         <td class="center"><?= Convert::boolToTString($invoice->getIsPaid()) ?></td>
-        <td><a href="invoice/edit?id=<?= $invoice->getId() ?>"><?=__('Edit') ?> <a href="invoice/show?id=<?= $invoice->getId() ?>" target="_blank">PDF</a></td>
+        <td class="actions"><a href="invoice/edit?id=<?= $invoice->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a> <a href="invoice/show?id=<?= $invoice->getId() ?>" aria-label="PDF" title="PDF" target="_blank"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a></td>
     </tr>
     <?php endforeach ?>
 </table>

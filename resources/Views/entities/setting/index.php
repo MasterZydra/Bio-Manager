@@ -22,7 +22,7 @@
         <td><?= $setting->getName() ?></td>
         <td><?= $setting->getDescription() ?></td>
         <td><?= $setting->getValue() ?></td>
-        <td><a href="setting/edit?id=<?= $setting->getId() ?>"><?=__('Edit') ?></a></td>
+        <td><a href="setting/edit?id=<?= $setting->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></td>
     </tr>
     <?php endforeach ?>
 </table>

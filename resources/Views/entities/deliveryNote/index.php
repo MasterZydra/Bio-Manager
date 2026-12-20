@@ -33,9 +33,9 @@ use Framework\Facades\Format;
         <td><?= $deliveryNote->getSupplier()->getName() ?></td>
         <td><?= $deliveryNote->getProduct()->getName() ?></td>
         <td><?= $deliveryNote->getRecipient()->getName() ?></td>
-        <td>
-            <a href="deliveryNote/edit?id=<?= $deliveryNote->getId() ?>"><?=__('Edit') ?></a>
-            <a href="volumeDistribution/edit?id=<?= $deliveryNote->getId() ?>"><?=__('VolumeDistribution') ?></a>
+        <td class="actions">
+            <a href="deliveryNote/edit?id=<?= $deliveryNote->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
+            <a href="volumeDistribution/edit?id=<?= $deliveryNote->getId() ?>" aria-label="<?= __('VolumeDistribution') ?>" title="<?= __('VolumeDistribution') ?>"><i class="fa-solid fa-object-ungroup" aria-hidden="true"></i></a>
         </td>
     </tr>
     <?php endforeach ?>

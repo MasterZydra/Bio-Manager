@@ -28,7 +28,7 @@
         <td><?= $plot->getSubdistrict() ?></td>
         <td><?= $plot->getSupplier()->getName() ?></td>
         <td class="center"><?= Convert::boolToTString($plot->getIsLocked()) ?></td>
-        <td><a href="plot/edit?id=<?= $plot->getId() ?>"><?=__('Edit') ?></a></td>
+        <td><a href="plot/edit?id=<?= $plot->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></td>
     </tr>
     <?php endforeach ?>
 </table>

@@ -12,9 +12,16 @@
 **************************/
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     padding: 0;
-    font: normal 16px sans-serif;
+    font: normal 16px system-ui, sans-serif;
+    line-height: 1.5;
+    background: #f4f7f4;
+    color: #1f2937;
 }
 
 /* Responsive Design */
@@ -30,11 +37,10 @@ body {
 **************************/
 
 main {
-    margin-top: 20px;
-    margin-left: 3%;
-    margin-right: 5%;
-    margin-bottom: 75px;
-    overflow: hidden;
+    display: flow-root;
+    width: min(2000px, calc(100% - 2rem));
+    margin: 2rem auto 5rem;
+    overflow: visible;
 }
 
 main a {
@@ -69,7 +75,8 @@ main > h1 {
 header {
     margin: 0;
     padding: 5px 10px 5px 20px;
-    background-color: #4a8a16;
+    background-color: #2f6b35;
+    box-shadow: 0 2px 8px #00000018;
     box-sizing: border-box;
     width: 100%;
     text-align: left;
@@ -100,11 +107,8 @@ header h1 a {
 **************************/
 
 footer {
-    position: fixed;
+    margin-top: auto;
     padding: 10px;
-    bottom: 0;
-    left: 0;
-    right: 0;
     background-color: #555555; /* Grey */
     color: white;
     width: 100%;
@@ -134,18 +138,22 @@ footer a:hover {
 
 table {
     font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
-    border-collapse: collapse;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
     font-size: 13px;
 }
 
 table td,
 table th {
-    border: 1px solid #ddd;
-    padding: 8px;
+    border: 1px solid #e1e7e1;
+    padding: 10px 12px;
 }
 
 table tr:nth-child(even) {
-    background-color: #f2f2f2;  /* Light grey */
+    background-color: #f2f6f1;
 }
 
 table tr:hover {
@@ -153,11 +161,13 @@ table tr:hover {
 }
 
 table th {
-    padding-top: 12px;
-    padding-bottom: 12px;
     text-align: left;
-    background-color: #4a8a16;
+    background-color: #397b39;
     color: white;
+}
+
+td.actions a + a {
+    margin-left: 0.5rem;
 }
 
 .red {
@@ -171,6 +181,11 @@ table th {
 .scrollable {
     display: block;
     overflow: auto;
+}
+
+table.scrollable {
+    width: max-content;
+    max-width: 100%;
 }
 
 .completeWidth {
@@ -339,7 +354,7 @@ select {
     padding: 6px 15px;
     margin: 8px 0;
     box-sizing: border-box;
-    border: 3px solid #ccc;
+    border: 1px solid #cbd5c0;
     -webkit-transition: 0.5s;
     transition: 0.5s;
     outline: none;
@@ -389,6 +404,17 @@ select,
     -moz-appearance: none;
     -webkit-appearance: none;
     appearance: none;
+}
+
+textarea,
+input:not([type="checkbox"]),
+button,
+select {
+    border-radius: 6px;
+}
+
+input:not([type="checkbox"]).text,
+.input-checkbox {
     border-radius: 0;
 }
 
@@ -407,6 +433,15 @@ h2 {
     padding: 20px;
     box-sizing: border-box;
     color: white;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #00000018;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #00000024;
 }
 
 .box:last-child {
@@ -416,10 +451,6 @@ h2 {
 .box a,
 .box a:visited {
     color: white;
-}
-
-.box {
-    text-align: center;
 }
 
 /* 4 columns */
@@ -460,13 +491,13 @@ h2 {
     ***************/
 
     body {
-        color: white;
-        background-color: #555555; /* Grey */
+        color: #e5e7eb;
+        background-color: #171d24;
     }
 
     main a,
     main a:visited {
-        color: #1fb81c;
+        color: #8fce70;
     }
 
     /***************
@@ -474,7 +505,7 @@ h2 {
     ***************/
 
     header {
-        background-color: #397016; /* Dark green */
+        background-color: #285b31;
     }
 
     /***************
@@ -489,12 +520,17 @@ h2 {
     * Table
     ***************/
 
+    table td,
+    table th {
+        border-color: #3b4652;
+    }
+
     table tr:nth-child(even) {
-        background-color: #7a7a7a; /* Light grey */
+        background-color: #28313b;
     }
 
     table tr:hover {
-        background-color: black;
+        background-color: #34414e;
     }
 
     /***************
@@ -512,9 +548,9 @@ h2 {
     input:not([type="checkbox"]),
     textarea,
     select {
-        border: 3px solid #000000;
-        background-color: #383838;
-        color: white;
+        border-color: #46515e;
+        background-color: #222b35;
+        color: #e5e7eb;
     }
 
     input:not([type="checkbox"]):focus,
