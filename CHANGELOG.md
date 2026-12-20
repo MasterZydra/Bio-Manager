@@ -14,6 +14,10 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 - Added delivery notes price validation
 - Added test execution step in CI workflow and update test command return value
 
+### Fixed
+- Fixed footer item wrapping on narrow screens
+- Fixed footer positioning after the page content
+
 ## v2.8.0 - 20.12.2026 - Upgrade to PHP 8.6 and TCPDF replacement
 
 ### Added 

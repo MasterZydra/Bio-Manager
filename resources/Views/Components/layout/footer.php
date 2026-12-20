@@ -2,11 +2,11 @@
 </main>
 
 <footer>
-    <a href="imprint"><?= __('Imprint') ?></a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="imprint"><?= __('Imprint') ?></a>
     <?php if (Auth::isLoggedIn()) {
-        ?><a href="about">Systeminformationen</a>&nbsp;&nbsp;&nbsp;&nbsp;<?php
+        ?><a href="about">Systeminformationen</a><?php
     } ?>
-    &copy; <?= date("Y") ?> David Hein
+    <span>&copy; <?= date("Y") ?> David Hein</span>
 </footer>
 
 </body>
