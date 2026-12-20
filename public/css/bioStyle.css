@@ -107,10 +107,7 @@ header h1 a {
 **************************/
 
 footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 1.5rem;
+    margin-top: auto;
     padding: 10px;
     background-color: #555555; /* Grey */
     color: white;

@@ -16,8 +16,6 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 - Added spacing between buttons
 
 ### Fixed
-- Fixed footer item wrapping on narrow screens
-- Fixed footer positioning after the page content
 - Fixed container startup with Server Side Up PHP v5
 - Fixed automatic focus on date fields
 
