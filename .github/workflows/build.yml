@@ -34,6 +34,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Run tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/bioman-test-tmp" "$GITHUB_WORKSPACE/resources/Tests/tmp"
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --volume "$GITHUB_WORKSPACE:/var/www/html:ro" \
+            --volume "$RUNNER_TEMP/bioman-test-tmp:/var/www/html/resources/Tests/tmp" \
+            --workdir /var/www/html \
+            --entrypoint php \
+            serversideup/php:8.6-fpm-apache bioman test:run
+
       # Set up BuildKit Docker container builder to be able to build
       # multi-platform images and export cache
       # https://github.com/docker/setup-buildx-action

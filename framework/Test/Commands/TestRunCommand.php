@@ -9,8 +9,7 @@ class TestRunCommand extends \Framework\Cli\BaseCommand implements \Framework\Cl
     public function execute(array $args): int
     {
         $testRunner = new \Framework\Test\TestRunner();
-        $testRunner->run();
-        return 0;
+        return $testRunner->run() ? 0 : 1;
     }
 
     public function getName(): string
