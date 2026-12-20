@@ -17,6 +17,7 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 ### Fixed
 - Fixed footer item wrapping on narrow screens
 - Fixed footer positioning after the page content
+- Fixed container startup with Server Side Up PHP v5
 
 ## v2.8.0 - 20.12.2026 - Upgrade to PHP 8.6 and TCPDF replacement
 

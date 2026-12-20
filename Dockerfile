@@ -24,8 +24,8 @@ RUN apt update ; \
     echo "/etc/s6-overlay/scripts/bioman-automations" > /etc/s6-overlay/s6-rc.d/bioman-automations/up ; \
     echo "oneshot" > /etc/s6-overlay/s6-rc.d/bioman-automations/type ; \
     touch /etc/s6-overlay/s6-rc.d/bioman-automations/dependencies ; \
-    mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d ; \
-    touch /etc/s6-overlay/s6-rc.d/user/contents.d/bioman-automations
+    mkdir -p /etc/s6-overlay/user-bundles.d/user/contents.d ; \
+    touch /etc/s6-overlay/user-bundles.d/user/contents.d/bioman-automations
 
 USER www-data
 
