@@ -8,6 +8,8 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 
 ## [Unreleased]
 
+## v2.9.0 - 20.12.2026 - Improved UI
+
 ### Added
 - Added Font Awesome icons to enhance UI
 - Added translation for 'TotalDeliveryAmountOfDeliveryNote' in German and English
