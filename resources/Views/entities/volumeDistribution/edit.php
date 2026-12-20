@@ -15,7 +15,7 @@
 
     <table id="delivery" class="completeWidth">
         <tr>
-            <th width="70%" class="center">Gesamte Liefermenge von Lieferschein <strong>
+            <th width="70%" class="center"><?= __('TotalDeliveryAmountOfDeliveryNote') ?> <strong>
                 <?= $deliveryNote->getYear() . ' ' . $deliveryNote->getNr() ?>
             </strong></th>
             <th width="30%" class="right"><?= $deliveryNote->getAmount() ?></th>
@@ -23,8 +23,8 @@
     </table>
     <table id="distribution" class="completeWidth">
         <tr>
-            <th width="70%" class="center">Flurstück</th>
-            <th width="30%" class="center">Menge</th>
+            <th width="70%" class="center"><?= __('Plot') ?></th>
+            <th width="30%" class="center"><?= __('Amount') ?></th>
         </tr>
         <?php
             $index = 0;

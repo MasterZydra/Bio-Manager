@@ -136,6 +136,7 @@ return [
     'Supplier' => 'Supplier',
     'SystemSettings' => 'System settings',
     'Tools' => 'Tools',
+    'TotalDeliveryAmountOfDeliveryNote' => 'Total delivery amount of delivery note',
     'UpdatedAt' => 'Updated at',
     'User' => 'User',
     'UserManagement' => 'User management',

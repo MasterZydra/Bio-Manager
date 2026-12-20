@@ -135,6 +135,7 @@ return [
     'SumOfAllPlots' => 'Summe über alle Flurstücke',
     'SystemSettings' => 'Systemeinstellungen',
     'Tools' => 'Werkzeuge',
+    'TotalDeliveryAmountOfDeliveryNote' => 'Gesamte Liefermenge von Lieferschein',
     'UpdatedAt' => 'Aktualisiert am',
     'User' => 'Benutzer',
     'UserManagement' => 'Benutzerverwaltung',
