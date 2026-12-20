@@ -14,7 +14,9 @@ class ErrorHandler
     public static function handleError(
         int $errno, string $errstr, ?string $errfile = null, ?int $errline = null, ?array $errcontext = null
     ): bool {
-        ob_end_clean();
+        if (ob_get_level() > 0) {
+            ob_end_clean();
+        }
         if (Env::isDev() || DeveloperTools::showErrorMessages()) {
             self::handleDevError($errno, $errstr, $errfile, $errline, $errcontext);
             exit();
@@ -26,7 +28,9 @@ class ErrorHandler
 
     public static function handleException(\Throwable $exception): void
     {
-        ob_end_clean();
+        if (ob_get_level() > 0) {
+            ob_end_clean();
+        }
         if (Env::isDev() || DeveloperTools::showErrorMessages()) {
             self::handleDevException($exception);
             exit();
