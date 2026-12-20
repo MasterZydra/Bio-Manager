@@ -46,11 +46,11 @@ use Framework\Facades\Format;
 
 <table cellpadding="5" cellspacing="0" style="width: 100%;" border="0">
     <tr style="background-color: #4a8a16; padding:5px; color:white;">
-        <td style="text-align: center;vertical-align: middle;"><b>Lieferschein-Nr</b></td>
-        <td style="text-align: center;vertical-align: middle;"><b>Lieferdatum</b></td>
-        <td style="text-align: center;vertical-align: middle;"><b>Produkt</b></td>
-        <td style="text-align: center;vertical-align: middle;"><b>Menge</b></td>
-        <td style="text-align: center;vertical-align: middle;"><b>Preis</b></td>
+        <td width="20%" style="text-align: center;vertical-align: middle;"><b>Lieferschein-Nr</b></td>
+        <td width="20%" style="text-align: center;vertical-align: middle;"><b>Lieferdatum</b></td>
+        <td width="20%" style="text-align: center;vertical-align: middle;"><b>Produkt</b></td>
+        <td width="15%" style="text-align: center;vertical-align: middle;"><b>Menge</b></td>
+        <td width="25%" style="text-align: center;vertical-align: middle;"><b>Preis</b></td>
     </tr>
     <!-- List items -->
     <?php /** @var \App\Models\DeliveryNote $deliveryNote */
@@ -60,12 +60,12 @@ use Framework\Facades\Format;
             <td style="text-align: center;"><?= Format::date($deliveryNote->getDeliveryDate()) ?></td>
             <td style="text-align: center;"><?= $deliveryNote->getProduct()->getName() ?></td>
             <td style="text-align: right;"><?= $deliveryNote->getAmount() ?> <?= setting('massUnit') ?></td>
-            <td style="text-align: center;"><?= Format::currency($deliveryNote->getPositionPrice()) ?></td>
+            <td style="text-align: right;"><?= Format::currency($deliveryNote->getPositionPrice()) ?></td>
         </tr>
     <?php } ?>
-</table>
-
-<hr>
+    <tr>
+        <td colspan="5"><hr></td>
+    </tr>
 
 <!--
 if ($umsatzsteuer > 0) { $netto = $totalAmount / (1 + $umsatzsteuer); $umsatzsteuer_betrag = $totalAmount - $netto;
@@ -79,10 +79,9 @@ if ($umsatzsteuer > 0) { $netto = $totalAmount / (1 + $umsatzsteuer); $umsatzste
 </tr>';
 }
 -->
-<table cellpadding="5" cellspacing="0" style="width: 100%;" border="0">
     <tr>
-        <td colspan="3"><b>Gesamtbetrag: </b></td>
-        <td style="text-align: center;"><b><?= Format::currency($invoice->getTotalPrice()) ?></b></td>
+        <td colspan="4"><b>Gesamtbetrag: </b></td>
+        <td style="text-align: right;"><b><?= Format::currency($invoice->getTotalPrice()) ?></b></td>
     </tr> 
 </table>
 

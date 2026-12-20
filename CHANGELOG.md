@@ -18,6 +18,8 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 ### Fixed
 - Fixed container startup with Server Side Up PHP v5
 - Fixed automatic focus on date fields
+- Widened the price column in invoice PDFs
+- Aligned the invoice PDF total with the price column
 
 ## v2.8.0 - 20.12.2026 - Upgrade to PHP 8.6 and TCPDF replacement
 
