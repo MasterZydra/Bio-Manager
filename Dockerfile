@@ -2,9 +2,13 @@ FROM serversideup/php:8.6-fpm-apache
 
 WORKDIR /var/www/html
 
-USER root
+COPY --chown=www-data:www-data composer.json composer.lock ./
+
+RUN composer install --no-dev --prefer-dist --optimize-autoloader --no-progress
 
 COPY --chown=www-data:www-data . .
+
+USER root
 
 RUN apt update ; \
     apt upgrade -y ; \
@@ -20,6 +24,7 @@ RUN apt update ; \
     echo "/etc/s6-overlay/scripts/bioman-automations" > /etc/s6-overlay/s6-rc.d/bioman-automations/up ; \
     echo "oneshot" > /etc/s6-overlay/s6-rc.d/bioman-automations/type ; \
     touch /etc/s6-overlay/s6-rc.d/bioman-automations/dependencies ; \
+    mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d ; \
     touch /etc/s6-overlay/s6-rc.d/user/contents.d/bioman-automations
 
 USER www-data

@@ -1,0 +1,21 @@
+{
+    "name": "masterzydra/bio-manager",
+    "description": "Organic plot management application",
+    "type": "project",
+    "require": {
+        "php": "^8.6",
+        "tecnickcom/tc-lib-pdf": "^8.93"
+    },
+    "scripts": {
+        "tc-lib-pdf-fonts": "@php vendor/tecnickcom/tc-lib-pdf-font/util/build_fonts.php",
+        "post-install-cmd": [
+            "@tc-lib-pdf-fonts"
+        ],
+        "post-update-cmd": [
+            "@tc-lib-pdf-fonts"
+        ],
+        "post-autoload-dump": [
+            "@tc-lib-pdf-fonts"
+        ]
+    }
+}

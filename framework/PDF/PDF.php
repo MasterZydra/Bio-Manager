@@ -4,36 +4,53 @@ declare(strict_types = 1);
 
 namespace Framework\PDF;
 
+use Com\Tecnick\Pdf\Page\Unit;
+use Com\Tecnick\Pdf\PdfConformance;
+use Com\Tecnick\Pdf\Tcpdf;
 use Framework\Facades\Path;
-use TCPDF;
-
-require_once Path::join(__DIR__, '..', '..', 'ext', 'TCPDF', 'tcpdf.php');
 
 class PDF
 {
-    private ?TCPDF $pdf = null;
+    private ?Tcpdf $pdf = null;
 
     public function createPDF(string $author, string $title, string $subject, string $html): self
     {
-        $this->pdf = new TCPDF();
+        require_once Path::join(__DIR__, '..', '..', 'vendor', 'autoload.php');
+
+        if (!defined('K_PATH_FONTS')) {
+            define(
+                'K_PATH_FONTS',
+                realpath(Path::join(__DIR__, '..', '..', 'vendor', 'tecnickcom', 'tc-lib-pdf-font', 'target', 'fonts'))
+            );
+        }
+
+        $this->pdf = new Tcpdf(
+            unit: Unit::Millimeter,
+            isunicode: true,
+            subsetfont: false,
+            compress: true,
+            mode: PdfConformance::None,
+        );
 
         // Document information
-        $this->pdf->setCreator(PDF_AUTHOR);
+        $this->pdf->setCreator('Bio-Manager');
         $this->pdf->setAuthor($author);
         $this->pdf->setTitle($title);
         $this->pdf->setSubject($subject);
+        $this->pdf->setPDFFilename($title . '.pdf');
 
         // Configure layout
-        $this->pdf->setPrintHeader(false);
-        $this->pdf->setPrintFooter(false);
-        $this->pdf->setMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP, PDF_MARGIN_RIGHT);
-        $this->pdf->setAutoPageBreak(true, PDF_MARGIN_BOTTOM);
-        $this->pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
-        $this->pdf->setFont('dejavusans', '', 10);
-        
+        $font = $this->pdf->font->insert($this->pdf->pon, 'dejavusans', '', 10);
+
         // Add content
-        $this->pdf->AddPage();
-        $this->pdf->writeHTML($html, reseth: true);
+        $this->pdf->addPage();
+        $this->pdf->page->addContent($font['out']);
+        $this->pdf->addHTMLCell(
+            html: $html,
+            posx: 15,
+            posy: 15,
+            width: 180,
+        );
 
         return $this;
     }
@@ -41,6 +58,11 @@ class PDF
     /** Show the created PDF in the browser */
     public function showInBrowser(string $fileName): void
     {
-        $this->pdf->Output($fileName . '.pdf');
+        if ($this->pdf === null) {
+            throw new \LogicException('The PDF must be created before it can be shown.');
+        }
+
+        $this->pdf->setPDFFilename($fileName . '.pdf');
+        $this->pdf->renderPDF($this->pdf->getOutPDFString());
     }
 }

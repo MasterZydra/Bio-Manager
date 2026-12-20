@@ -3,3 +3,4 @@ doc
 .gitignore
 CHANGELOG.md
 README.md
+/vendor

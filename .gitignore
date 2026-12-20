@@ -6,3 +6,6 @@
 
 # Temporary test files
 resources/Tests/tmp
+
+# Composer dependencies
+/vendor/
