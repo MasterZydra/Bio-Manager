@@ -1,17 +1,15 @@
-FROM serversideup/php:8.4-fpm-apache
+FROM serversideup/php:8.6-fpm-apache
 
 WORKDIR /var/www/html
 
 USER root
 
-COPY . .
+COPY --chown=www-data:www-data . .
 
 RUN apt update ; \
     apt upgrade -y ; \
     # Rename env.example so that .env exists
     mv .env.example .env; \
-    # Fix permissions
-    chown -R www-data:www-data /var/www/html ; \
     # Add bioman-automations to startup
     mkdir /etc/s6-overlay/scripts ; \
     mv ./bioman-automations /etc/s6-overlay/scripts/bioman-automations ; \

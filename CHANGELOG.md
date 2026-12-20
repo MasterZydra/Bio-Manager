@@ -8,6 +8,11 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 
 ## [Unreleased]
 
+## v2.8.0 - 20.12.2026 - Upgrade to PHP 8.6
+
+### Changed
+- Changed PHP version in docker image to PHP 8.6
+
 ## v2.7.0 - 05.04.2025 - Code improvements and upgrade to PHP 8.4
 
 ### Added
