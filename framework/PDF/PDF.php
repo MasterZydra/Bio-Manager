@@ -43,7 +43,7 @@ class PDF
         $font = $this->pdf->font->insert($this->pdf->pon, 'dejavusans', '', 10);
 
         // Add content
-        $this->pdf->addPage();
+        $this->pdf->addPage(['margin' => ['PL' => 15, 'PR' => 15, 'CT' => 15, 'CB' => 15]]);
         $this->pdf->page->addContent($font['out']);
         $this->pdf->addHTMLCell(
             html: $html,

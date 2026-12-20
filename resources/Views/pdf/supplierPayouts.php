@@ -34,14 +34,24 @@ function printSum()
 
 function printSupplierHeader(Supplier $supplier)
 { ?>
-    <i><?= $supplier->getName() ?></i><br>
-    <table>
-        <tr>
-            <th style="text-align: center;"><strong>Lieferschein-Nr.</strong></th>
-            <th style="text-align: center;"><strong>Lieferdatum</strong></th>
-            <th style="text-align: center;"><strong>Menge in <?= setting('massUnit')?></strong></th>
-            <th style="text-align: center;"><strong>x Preis in <?= setting('currencyUnit') ?></strong></th>
-        </tr>
+    <table style="width: 100%;">
+        <colgroup>
+            <col width="25%">
+            <col width="20%">
+            <col width="15%">
+            <col width="40%">
+        </colgroup>
+        <thead>
+            <tr>
+                <td colspan="4"><i><?= $supplier->getName() ?></i></td>
+            </tr>
+            <tr>
+                <th style="text-align: center;"><strong>Lieferschein-Nr.</strong></th>
+                <th style="text-align: center;"><strong>Lieferdatum</strong></th>
+                <th style="text-align: center;"><strong>Menge in <?= setting('massUnit')?></strong></th>
+                <th style="text-align: center;"><strong>x Preis in <?= setting('currencyUnit') ?></strong></th>
+            </tr>
+        </thead>
 <?php
 }
 
@@ -62,34 +72,31 @@ function printDeliveryNoteLine(DeliveryNote $deliveryNote)
 }
 ?>
 
-<table cellpadding="5" cellspacing="0" style="width: 100%; ">
-    <tr>
-        <td width="100%">
-            <h1 style="text-align: center;"><?= $docName ?></h1><br>
+<h1 style="text-align: center;"><?= $docName ?></h1><br>
 
-            <?php
-                /** @var \App\Models\DeliveryNote $deliveryNote */
-                foreach ($deliveryNotes as $deliveryNote) {
-                    if ($deliveryNote->getSupplier()->getHasNoPayout()) {
-                        continue;
-                    }
+<?php
+    /** @var \App\Models\DeliveryNote $deliveryNote */
+    foreach ($deliveryNotes as $deliveryNote) {
+        if ($deliveryNote->getSupplier()->getHasNoPayout()) {
+            continue;
+        }
 
-                    if ($deliveryNote->getSupplier()->getId() !== $lastSupplier) {
-                        if ($lastSupplier !== null) {
-                            printSum();
-                        }
-
-                        $lastSupplier = $deliveryNote->getSupplier()->getId();
-                        $GLOBALS['sumAmount'] = 0;
-                        $GLOBALS['sumPayout'] = 0;
-
-                        printSupplierHeader($deliveryNote->getSupplier());
-                    }
-
-                    printDeliveryNoteLine($deliveryNote);
-                }
+        if ($deliveryNote->getSupplier()->getId() !== $lastSupplier) {
+            if ($lastSupplier !== null) {
                 printSum();
-            ?>
-        </td>
-    </tr>
-</table>
+            }
+
+            $lastSupplier = $deliveryNote->getSupplier()->getId();
+            $GLOBALS['sumAmount'] = 0;
+            $GLOBALS['sumPayout'] = 0;
+
+            printSupplierHeader($deliveryNote->getSupplier());
+        }
+
+        printDeliveryNoteLine($deliveryNote);
+    }
+
+    if ($lastSupplier !== null) {
+        printSum();
+    }
+?>
