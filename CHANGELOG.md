@@ -10,6 +10,9 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 
 ## v2.8.0 - 20.12.2026 - Upgrade to PHP 8.6 and TCPDF replacement
 
+### Added 
+- Added checks for output buffer level before calling ob_end_clean in ErrorHandler
+
 ### Changed
 - Changed PHP version in docker image to PHP 8.6
 - Replaced TCPDF with tc-lib-pdf
