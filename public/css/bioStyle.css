@@ -326,6 +326,10 @@ button {
     font-size: 12px;
 }
 
+main button {
+    margin: 0.25rem 0.5rem 0.25rem 0;
+}
+
 button.red {
     background-color: #b01c1c; /* Red */
 }

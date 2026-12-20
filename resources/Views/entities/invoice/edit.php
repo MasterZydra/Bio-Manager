@@ -2,6 +2,7 @@
 use \App\Models\DeliveryNote;
 
 /** @var \App\Models\Invoice $invoice */
+$canEdit = $invoice->allowEdit();
 ?>
 <?= component('layout.header') ?>
 
@@ -11,11 +12,11 @@ use \App\Models\DeliveryNote;
     <a href="/invoice"><?= __('ShowAllInvoices') ?></a>    
 </p>
 
-<?php if (!$invoice->allowEdit()) { ?>
+<?php if (!$canEdit) { ?>
     <div class="message warning"><?= __('EntityCannotBeEdited') ?></div>
 <?php } ?>
 
-<form <?php if ($invoice->allowEdit()) { ?>action="update" method="post"<?php } ?>>
+<form <?php if ($canEdit) { ?>action="update" method="post"<?php } ?>>
     <input name="id" type="hidden" value="<?= $invoice->getId() ?>">
 
     <label for="year"><?= __('Year') ?>:</label><br>
@@ -25,7 +26,7 @@ use \App\Models\DeliveryNote;
     <input id="nr" name="nr" type="number" value="<?= $invoice->getNr() ?>" readonly><br>
 
     <label for="invoiceDate" class="required"><?= __('Date') ?>:</label><br>
-    <input id="invoiceDate" name="invoiceDate" type="date" value="<?= $invoice->getInvoiceDate() ?>" required autofocus><br>
+    <input id="invoiceDate" name="invoiceDate" type="date" value="<?= $invoice->getInvoiceDate() ?>" required<?php if ($canEdit) { ?> autofocus<?php } ?>><br>
     
     <?= component('recipientSelect', ['selected' => $invoice->getRecipientId()]) ?><br>
 
@@ -45,12 +46,12 @@ use \App\Models\DeliveryNote;
         'invoiceId' => $invoice->getId(),
     ]) ?><br>
 
-    <?php if ($invoice->allowEdit()) { ?>
+    <?php if ($canEdit) { ?>
     <button><?= __('Save') ?></button>
     <?php } ?>
 </form>
 
-<?php if ($invoice->allowDelete() && $invoice->allowEdit()) { ?>
+<?php if ($invoice->allowDelete() && $canEdit) { ?>
 <form action="destroy" method="post">
     <input name="id" type="hidden" value="<?= $invoice->getId() ?>">
     <button class="red"><?= __('Delete') ?></button>
