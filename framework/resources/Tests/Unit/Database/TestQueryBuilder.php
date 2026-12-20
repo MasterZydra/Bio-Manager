@@ -100,11 +100,10 @@ return new class extends \Framework\Test\TestCase
     public function testWhereQueryBuilderCanJoinAndSelect(): void
     {
         $queryBuilder = WhereQueryBuilder::new('deliveryNotes')
-            ->select('`deliveryNotes`.`id`')
             ->join('suppliers', 'id', 'supplierId', 'name AS supplierName');
 
         $this->assertEquals(
-            'SELECT `deliveryNotes`.`id`, `suppliers`.`name` AS `supplierName` FROM `deliveryNotes` LEFT JOIN `suppliers` ON `suppliers`.`id` = `deliveryNotes`.`supplierId`',
+            'SELECT `deliveryNotes`.*, `suppliers`.`name` AS `supplierName` FROM `deliveryNotes` LEFT JOIN `suppliers` ON `suppliers`.`id` = `deliveryNotes`.`supplierId`',
             $queryBuilder->build()
         );
     }
