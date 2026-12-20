@@ -272,12 +272,26 @@ If you want to some specific columns, you can add them with the function `select
 /** Add a column to the select `SELECT` part */
 public function select(string $column): self;
 
+/** Add an LEFT JOIN and select one or more columns from the joined table */
+public function join(string $table, string $joinColumn, string $ownColumn, string|array $selectColumns): self;
+
 /** Add a condition to the `WHERE` part */
 public function where(ColType $type, string $column, Condition $condition, mixed $value, WhereCombine $combine = WhereCombine::And): self;
 
 /** Add a column to the `ORDER BY` part */
 public function orderBy(string $column, SortOrder $sortOrder = SortOrder::Asc): self;
 ```
+
+The `join` function joins the given table by comparing its `$joinColumn` with `$ownColumn` from the base table. The fourth argument selects columns from the joined table; pass a string for one column or an array for multiple columns. Use `AS` to give selected columns unique names when joining tables with columns of the same name.
+
+**Example**
+```PHP
+QueryBuilder::new('deliveryNotes')
+    ->join('suppliers', 'id', 'supplierId', 'name AS supplierName')
+    ->join('products', 'id', 'productId', ['name AS productName', 'unit']);
+```
+
+When a query has joins but no explicit `select` calls, all base-table columns and the columns requested by `join` are selected. Joined columns can also be added to an explicit selection.
 
 If you use the query builder for a model, you can use the return value from the function `getTableName` as constructor parameter.
 
@@ -291,7 +305,7 @@ $dataSet = Database::executeBuilder(
 ```
 
 ### WhereQueryBuilder
-The WhereQueryBuilder is used as (optional) parameter for the base model functions `all` and `find`. It only implements the functions `where` and `orderBy`.
+The WhereQueryBuilder is used as (optional) parameter for the base model functions `all` and `find`. It forwards the `join`, `where` and `orderBy` functions to the query builder.
 
 The creation of the WhereQueryBuilder is simplified with the function `getQueryBuilder` provided by the base model.
 

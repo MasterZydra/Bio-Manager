@@ -8,6 +8,9 @@ Types of changes: `Added`, `Changed`, `Deprecate`, `Removed`, `Fixed`, `Secruity
 
 ## [Unreleased]
 
+### Added
+- Added support for joins to query builder and used it for delivery note overview
+
 ## v2.9.0 - 20.12.2026 - Improved UI
 
 ### Added

@@ -18,6 +18,13 @@ class WhereQueryBuilder
         return new WhereQueryBuilder($table);
     }
 
+    /** Join another table and select the requested columns from it */
+    public function join(string $table, string $joinColumn, string $ownColumn, string|array $selectColumns): self
+    {
+        $this->queryBuilder->join($table, $joinColumn, $ownColumn, $selectColumns);
+        return $this;
+    }
+
     /** Add a condition to the `WHERE` part */
     public function where(ColType $type, string $column, Condition $condition, mixed $value, WhereCombine $combine = WhereCombine::And): self
     {

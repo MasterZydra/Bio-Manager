@@ -18,7 +18,13 @@ class DeliveryNoteController extends \Framework\Routing\BaseController implement
     {
         Auth::checkRole('Maintainer');
 
-        view('entities.deliveryNote.index', ['deliveryNotes' => DeliveryNote::all()]);
+        view('entities.deliveryNote.index', [
+            'deliveryNotes' => DeliveryNote::all(DeliveryNote::getQueryBuilder()
+                ->join('suppliers', 'id', 'supplierId', 'name AS supplierName')
+                ->join('products', 'id', 'productId', 'name AS productName')
+                ->join('recipients', 'id', 'recipientId', 'name AS recipientName')
+            ),
+        ]);
     }
 
     /**

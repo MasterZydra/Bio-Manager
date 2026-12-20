@@ -7,6 +7,7 @@ use Framework\Database\Query\Condition;
 use Framework\Database\Query\QueryBuilder;
 use Framework\Database\Query\SortOrder;
 use Framework\Database\Query\WhereCombine;
+use Framework\Database\Query\WhereQueryBuilder;
 
 return new class extends \Framework\Test\TestCase
 {
@@ -79,5 +80,32 @@ return new class extends \Framework\Test\TestCase
         $this->assertTrue($queryBuilder->isWhereEmpty());
         $this->assertEquals('', $queryBuilder->getColTypes());
         $this->assertEquals([], $queryBuilder->getValues());
+    }
+
+    public function testJoin(): void
+    {
+        $queryBuilder = QueryBuilder::new('deliveryNotes')
+            ->join('suppliers', 'id', 'supplierId', 'name AS supplierName')
+            ->join('products', 'id', 'productId', ['name AS productName', 'unit']);
+
+        $this->assertEquals(
+            'SELECT `deliveryNotes`.*, `suppliers`.`name` AS `supplierName`, `products`.`name` AS `productName`, `products`.`unit` FROM `deliveryNotes` LEFT JOIN `suppliers` ON `suppliers`.`id` = `deliveryNotes`.`supplierId` LEFT JOIN `products` ON `products`.`id` = `deliveryNotes`.`productId`',
+            $queryBuilder->build()
+        );
+        $this->assertTrue($queryBuilder->isWhereEmpty());
+        $this->assertEquals('', $queryBuilder->getColTypes());
+        $this->assertEquals([], $queryBuilder->getValues());
+    }
+
+    public function testWhereQueryBuilderCanJoinAndSelect(): void
+    {
+        $queryBuilder = WhereQueryBuilder::new('deliveryNotes')
+            ->select('`deliveryNotes`.`id`')
+            ->join('suppliers', 'id', 'supplierId', 'name AS supplierName');
+
+        $this->assertEquals(
+            'SELECT `deliveryNotes`.`id`, `suppliers`.`name` AS `supplierName` FROM `deliveryNotes` LEFT JOIN `suppliers` ON `suppliers`.`id` = `deliveryNotes`.`supplierId`',
+            $queryBuilder->build()
+        );
     }
 };

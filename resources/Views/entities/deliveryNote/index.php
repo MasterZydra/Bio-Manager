@@ -30,9 +30,9 @@ use Framework\Facades\Format;
         <td class="center"><?= $deliveryNote->getNr() ?></td>
         <td class="center"><?= Format::date($deliveryNote->getDeliveryDate()) ?></td>
         <td class="right"><?= $deliveryNote->getAmount() ?></td>
-        <td><?= $deliveryNote->getSupplier()->getName() ?></td>
-        <td><?= $deliveryNote->getProduct()->getName() ?></td>
-        <td><?= $deliveryNote->getRecipient()->getName() ?></td>
+        <td><?= $deliveryNote->getSupplierName() ?></td>
+        <td><?= $deliveryNote->getProductName() ?></td>
+        <td><?= $deliveryNote->getRecipientName() ?></td>
         <td class="actions">
             <a href="deliveryNote/edit?id=<?= $deliveryNote->getId() ?>" aria-label="<?= __('Edit') ?>" title="<?= __('Edit') ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
             <a href="volumeDistribution/edit?id=<?= $deliveryNote->getId() ?>" aria-label="<?= __('VolumeDistribution') ?>" title="<?= __('VolumeDistribution') ?>"><i class="fa-solid fa-object-ungroup" aria-hidden="true"></i></a>
